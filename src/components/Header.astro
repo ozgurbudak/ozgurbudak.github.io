@@ -1,0 +1,18 @@
+---
+import { SITE } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const { pathname } = Astro.url;
+const isWriting = pathname.startsWith('/writing');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="/">{SITE.title}</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/writing/" aria-current={isWriting ? 'page' : undefined}>Writing</a>
+      <a href={SITE.github} rel="me">GitHub</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

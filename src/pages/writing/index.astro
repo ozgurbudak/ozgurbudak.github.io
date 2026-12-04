@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+const posts = (
+  await getCollection('posts', ({ data }) => (import.meta.env.PROD ? data.draft !== true : true))
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Base title="Writing">
+  <section class="page">
+    <h1>Writing</h1>
+    <p class="page-lede">Occasional notes on systems, machine learning, and AI evaluation.</p>
+
+    {
+      posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="post-row">
+              <FormattedDate date={post.data.pubDate} class="post-date" />
+              <div class="post-row-body">
+                <a class="post-link" href={`/writing/${post.id}/`}>
+                  {post.data.title}
+                </a>
+                {post.data.description && <p class="post-desc">{post.data.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-title">Nothing here yet.</p>
+          <p class="empty-body">
+            When something is worth writing down, it will land on this page. In the meantime,
+            you can read more <a href="/">about me</a> or browse my
+            <a href="https://github.com/ozgurbudak" rel="me">code on GitHub</a>.
+          </p>
+        </div>
+      )
+    }
+  </section>
+</Base>

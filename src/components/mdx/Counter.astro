@@ -1,0 +1,41 @@
+---
+interface Props {
+  count?: number;
+  label?: string;
+}
+
+const { count = 0, label } = Astro.props;
+---
+
+<div class="counter" data-count={count}>
+  {label && <span class="counter-label">{label}</span>}
+  <button class="counter-btn" type="button" data-action="decrement" aria-label="Decrease">
+    <span aria-hidden="true">−</span>
+  </button>
+  <output class="counter-value">{count}</output>
+  <button class="counter-btn" type="button" data-action="increment" aria-label="Increase">
+    <span aria-hidden="true">+</span>
+  </button>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.counter')) {
+    const value = root.querySelector<HTMLOutputElement>('.counter-value');
+    if (!value) continue;
+    root.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const btn = target.closest<HTMLButtonElement>('.counter-btn');
+      if (!btn) return;
+      const delta = btn.dataset.action === 'decrement' ? -1 : 1;
+      const next = Number(value.textContent ?? '0') + delta;
+      value.textContent = String(next);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        value.animate?.([{ transform: 'scale(1.15)' }, { transform: 'scale(1)' }], {
+          duration: 120,
+          easing: 'ease-out',
+        });
+      }
+    });
+  }
+</script>

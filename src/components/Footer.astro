@@ -1,0 +1,16 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {SITE.author}</p>
+    <nav class="footer-nav" aria-label="Elsewhere">
+      <a href={SITE.github} rel="me">GitHub</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+</footer>

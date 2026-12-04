@@ -1,0 +1,11 @@
+---
+interface Props {
+  variant?: 'note' | 'warn';
+}
+
+const { variant = 'note' } = Astro.props;
+---
+
+<aside class={`callout callout-${variant}`}>
+  <slot />
+</aside>
